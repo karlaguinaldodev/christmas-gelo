@@ -1,189 +1,113 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Merry Christmas from Gelo! 🎄</title>
-    <meta property="og:title" content="Merry Christmas from Gelo! 🎄" />
-    <meta
-      property="og:description"
-      content="Shake the snow globe to see my Christmas wishes."
-    />
-    <meta
-      property="og:image"
-      content="https://karlaguinaldodev.github.io/christmas-gelo/pic.png"
-    />
-    <meta
-      property="og:url"
-      content="https://karlaguinaldodev.github.io/christmas-gelo/"
-    />
-    <meta property="og:type" content="website" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:wght@500;800&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: radial-gradient(circle at 50% 35%, #27518c, #10264a 70%);
-        color: #fff8ea;
-        font-family: Nunito, system-ui, sans-serif;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        padding: 24px 16px;
-      }
-      h1 {
-        font:
-          700 clamp(2.8rem, 12vw, 5.5rem)/1.1 "Lobster Two",
-          cursive;
-        margin: 0;
-      }
-      .globe {
-        position: relative;
-        width: min(80vw, 340px);
-        aspect-ratio: 1;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 0;
-        padding: 0;
-        cursor: pointer;
-        background: linear-gradient(#5d8fd0, #cfe4ff);
-        box-shadow: 0 0 50px #9cc4ff88;
-      }
-      .globe img,
-      canvas {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-      .globe img {
-        object-fit: cover;
-      }
-      .globe::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        box-shadow:
-          inset 0 0 30px #fff,
-          inset -20px -25px 50px #10264a66;
-      }
-      .base {
-        width: min(62vw, 260px);
-        margin-top: -30px;
-        position: relative;
-        background: #c8243f;
-        border-top: 8px solid #ffc95c;
-        border-radius: 10px 10px 22px 22px;
-        padding: 14px;
-        font-weight: 800;
-      }
-      #wish {
-        margin: 0;
-        max-width: 30ch;
-        min-height: 4.5em;
-        font-size: 1.4rem;
-        line-height: 1.5;
-      }
-      #music {
-        width: min(80vw, 300px);
-        height: 200px;
-        border: 0;
-        border-radius: 12px;
-      }
-      .shake {
-        animation: s 0.6s;
-      }
-      @keyframes s {
-        20%,
-        60% {
-          transform: rotate(-9deg);
-        }
-        40%,
-        80% {
-          transform: rotate(9deg);
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <h1>Merry Christmas,<br />everyone!</h1>
-    <button class="globe" id="globe" aria-label="Shake the snow globe">
-      <img src="pic.png" alt="Gelo" />
-      <canvas id="snow"></canvas>
-    </button>
-    <div class="base">Tap the globe to shake it</div>
-    <p id="wish" aria-live="polite">There are wishes hiding in the snow.</p>
-    <iframe
-      id="music"
-      title="Mistletoe by Justin Bieber"
-      allow="autoplay; encrypted-media"
-      src="https://www.youtube.com/embed/LUjn3RpkcKY"
-    ></iframe>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas from Gelo! 🎄</title>
+<meta property="og:title" content="Merry Christmas from Gelo! 🎄">
+<meta property="og:description" content="Shake the snow globe to see my Christmas wishes.">
+<meta property="og:image" content="https://karlaguinaldodev.github.io/christmas-gelo/pic.png">
+<meta property="og:url" content="https://karlaguinaldodev.github.io/christmas-gelo/">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 35%,#27518c,#10264a 70%);color:#fff8ea;font-family:Nunito,system-ui,sans-serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px}
+h1{font:700 clamp(2.8rem,12vw,5.5rem)/1.1 "Lobster Two",cursive;margin:0}
+.globe{position:relative;width:min(80vw,340px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:0;padding:0;cursor:pointer;background:linear-gradient(#5d8fd0,#cfe4ff);box-shadow:0 0 50px #9cc4ff88}
+.globe img,canvas{position:absolute;inset:0;width:100%;height:100%}
+.globe img{object-fit:cover}
+.globe::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 30px #fff,inset -20px -25px 50px #10264a66}
+.base{width:min(62vw,260px);margin-top:-30px;position:relative;background:#c8243f;border-top:8px solid #ffc95c;border-radius:10px 10px 22px 22px;padding:14px;font-weight:800}
+#wish{margin:0;max-width:30ch;min-height:4.5em;font-size:1.4rem;line-height:1.5}
+#music{font:800 1rem Nunito,sans-serif;background:#c8243f;color:#fff;border:0;border-radius:40px;padding:14px 26px;cursor:pointer}
+.shake{animation:s .6s}
+@keyframes s{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+</style>
+</head>
+<body>
+<h1>Merry Christmas,<br>everyone!</h1>
+<button class="globe" id="globe" aria-label="Shake the snow globe">
+  <img src="pic.png" alt="Gelo">
+  <canvas id="snow"></canvas>
+</button>
+<div class="base">Tap the globe to shake it</div>
+<p id="wish" aria-live="polite">There are wishes hiding in the snow.</p>
+<button id="music">🔔 Play the Christmas tune</button>
 
-    <script>
-      const wishes = [
-        "Merry Christmas! Hope your day is full of good food and good company. 🎄",
-        "Wishing you a happy and peaceful holiday. ✨",
-        "Hope you get to rest and enjoy this season. You’ve earned it. ☕",
-        "May you stay healthy and safe all year. ❤️",
-        "Hope something good surprises you this Christmas. 🎁",
-        "No diet today. We start again next year. 🍗",
-        "Thank you for being part of my year. 😊",
-        "If this year was hard, I hope the next one is kinder to you.",
-        "Keep smiling. It looks good on you. 😄",
-        "Happy New Year! Cheers to new blessings and new memories. 🎆",
-      ];
+<script>
+const wishes = [
+  "Merry Christmas! Hope your day is full of good food and good company. 🎄",
+  "Wishing you a happy and peaceful holiday. ✨",
+  "Hope you get to rest and enjoy this season. You’ve earned it. ☕",
+  "May you stay healthy and safe all year. ❤️",
+  "Hope something good surprises you this Christmas. 🎁",
+  "No diet today. We start again next year. 🍗",
+  "Thank you for being part of my year. 😊",
+  "If this year was hard, I hope the next one is kinder to you.",
+  "Keep smiling. It looks good on you. 😄",
+  "Happy New Year! Cheers to new blessings and new memories. 🎆"
+];
 
-      const globe = document.getElementById("globe");
-      const music = document.getElementById("music");
-      const ctx = document.getElementById("snow").getContext("2d");
-      ctx.canvas.width = ctx.canvas.height = 400;
-      const flakes = Array.from({ length: 160 }, () => ({
-        x: Math.random() * 400,
-        y: Math.random() * 400,
-        r: Math.random() * 3 + 1,
-        vx: 0,
-        vy: 0,
-      }));
-      let next = 0;
+const globe = document.getElementById("globe");
+const ctx = document.getElementById("snow").getContext("2d");
+ctx.canvas.width = ctx.canvas.height = 400;
+const flakes = Array.from({length:160}, () => ({
+  x: Math.random()*400, y: Math.random()*400,
+  r: Math.random()*3+1, vx: 0, vy: 0
+}));
+let next = 0;
 
-      globe.onclick = () => {
-        if (next === 0) music.src += "?autoplay=1"; // start the song on the first tap
-        globe.classList.remove("shake");
-        void globe.offsetWidth;
-        globe.classList.add("shake");
-        flakes.forEach((f) => {
-          f.vx = (Math.random() - 0.5) * 16;
-          f.vy = (Math.random() - 0.8) * 14;
-        });
-        document.getElementById("wish").textContent =
-          wishes[next++ % wishes.length];
-      };
+globe.onclick = () => {
+  if (next === 0) play(); // start the tune on the first tap
+  globe.classList.remove("shake");
+  void globe.offsetWidth;
+  globe.classList.add("shake");
+  flakes.forEach(f => { f.vx = (Math.random()-.5)*16; f.vy = (Math.random()-.8)*14; });
+  document.getElementById("wish").textContent = wishes[next++ % wishes.length];
+};
 
-      (function draw() {
-        ctx.clearRect(0, 0, 400, 400);
-        ctx.fillStyle = "#fff";
-        flakes.forEach((f) => {
-          f.vx *= 0.96;
-          f.vy *= 0.96;
-          f.x = (f.x + f.vx + Math.sin(f.y / 30) * 0.3 + 400) % 400;
-          f.y = (f.y + f.vy + f.r * 0.3 + 400) % 400;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, 7);
-          ctx.fill();
-        });
-        requestAnimationFrame(draw);
-      })();
-    </script>
-  </body>
+(function draw(){
+  ctx.clearRect(0,0,400,400);
+  ctx.fillStyle = "#fff";
+  flakes.forEach(f => {
+    f.vx *= .96; f.vy *= .96;
+    f.x = (f.x + f.vx + Math.sin(f.y/30)*.3 + 400) % 400;
+    f.y = (f.y + f.vy + f.r*.3 + 400) % 400;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+  });
+  requestAnimationFrame(draw);
+})();
+
+let audio, playing = false;
+function play() {
+  if (playing) return;
+  playing = true;
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume();
+  // We Wish You a Merry Christmas
+  const g = 392, A = 440, B = 494, C = 523, D = 587, E = 659, F = 698;
+  // [note, length]
+  const song = [
+    [g,2],[C,2],[C,1],[D,1],[C,1],[B,1],[A,2],[A,2],
+    [A,2],[D,2],[D,1],[E,1],[D,1],[C,1],[B,2],[g,2],
+    [g,2],[E,2],[E,1],[F,1],[E,1],[D,1],[C,2],[A,2],
+    [g,1],[g,1],[A,2],[D,2],[B,2],[C,4]];
+  let t = audio.currentTime + 0.1;
+  for (const [f, d] of song) {
+    const o = audio.createOscillator(), vol = audio.createGain();
+    o.type = "triangle";
+    o.frequency.value = f;
+    vol.gain.setValueAtTime(0.2, t);
+    vol.gain.exponentialRampToValueAtTime(0.001, t + d * 0.21);
+    o.connect(vol).connect(audio.destination);
+    o.start(t);
+    o.stop(t + d * 0.22);
+    t += d * 0.22;
+  }
+  setTimeout(() => (playing = false), (t - audio.currentTime) * 1000);
+}
+document.getElementById("music").onclick = play;
+</script>
+</body>
 </html>
